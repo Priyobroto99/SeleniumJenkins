@@ -23,6 +23,9 @@ jobs:
     services:
       selenium:
         image: selenium/standalone-chrome:latest
+        env:
+          SE_NODE_MAX_SESSIONS: 3
+          SE_NODE_OVERRIDE_MAX_SESSIONS: true
         ports:
           - 4444:4444
         options: --shm-size=2gb

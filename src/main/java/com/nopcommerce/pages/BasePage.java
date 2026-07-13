@@ -20,10 +20,12 @@ public class BasePage {
     }
 
     protected void clickElement(WebElement element) {
+        System.out.println("Clicking element: " + element.toString());
         wait.until(ExpectedConditions.elementToBeClickable(element)).click();
     }
 
     protected void enterText(WebElement element, String text) {
+        System.out.println("Entering text [" + text + "] into element: " + element.toString());
         wait.until(ExpectedConditions.visibilityOf(element));
         element.clear();
         element.sendKeys(text);
@@ -31,8 +33,11 @@ public class BasePage {
 
     protected boolean isElementDisplayed(WebElement element) {
         try {
-            return wait.until(ExpectedConditions.visibilityOf(element)).isDisplayed();
+            boolean isDisplayed = wait.until(ExpectedConditions.visibilityOf(element)).isDisplayed();
+            System.out.println("Element displayed verification passed for: " + element.toString());
+            return isDisplayed;
         } catch (Exception e) {
+            System.out.println("Element displayed verification failed.");
             return false;
         }
     }

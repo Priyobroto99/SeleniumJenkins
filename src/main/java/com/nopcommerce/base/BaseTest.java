@@ -31,12 +31,14 @@ public class BaseTest {
         try {
             if (remote) {
                 ChromeOptions options = new ChromeOptions();
+                options.setPageLoadStrategy(org.openqa.selenium.PageLoadStrategy.EAGER);
                 if (headless) options.addArguments("--headless=new");
                 driver.set(new RemoteWebDriver(new URL(hubUrl), options));
             } else {
                 if (browser.equalsIgnoreCase("chrome")) {
                     WebDriverManager.chromedriver().setup();
                     ChromeOptions options = new ChromeOptions();
+                    options.setPageLoadStrategy(org.openqa.selenium.PageLoadStrategy.EAGER);
                     if (headless) options.addArguments("--headless=new");
                     driver.set(new ChromeDriver(options));
                 } else if (browser.equalsIgnoreCase("firefox")) {
@@ -54,6 +56,7 @@ public class BaseTest {
         System.out.println("WebDriver successfully connected to Grid! Navigating to base URL...");
         
         getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
         getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         getDriver().get(config.getProperty("baseUrl"));
     }
