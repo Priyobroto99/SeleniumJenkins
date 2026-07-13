@@ -28,6 +28,14 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
+    - name: Wait for Selenium Grid to be Ready
+      run: |
+        echo "Waiting for Selenium Grid..."
+        while ! curl -sSL "http://127.0.0.1:4444/status" | grep -q '"ready": true'; do
+          sleep 2
+        done
+        echo "Grid is ready!"
+
     - name: Run Tests on Selenium Grid
       run: mvn clean test -Dremote=true
       

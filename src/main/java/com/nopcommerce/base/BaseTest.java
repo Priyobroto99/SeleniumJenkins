@@ -26,7 +26,7 @@ public class BaseTest {
         String browser = config.getProperty("browser");
         boolean headless = Boolean.parseBoolean(config.getProperty("headless"));
         boolean remote = Boolean.parseBoolean(System.getProperty("remote", config.getProperty("remote", "false")));
-        String hubUrl = config.getProperty("hubUrl", "http://localhost:4444/wd/hub");
+        String hubUrl = config.getProperty("hubUrl", "http://127.0.0.1:4444/");
 
         try {
             if (remote) {
