@@ -1,0 +1,4 @@
+Email,Password
+invalid1@example.com,pass123
+invalid2@test.com,wrong456
+bad_user@domain.net,not_correct
