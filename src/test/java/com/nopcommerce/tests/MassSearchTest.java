@@ -11,12 +11,17 @@ import org.testng.annotations.Test;
 public class MassSearchTest extends BaseTest {
 
     @DataProvider(name = "massSearchData")
-    public Object[][] getSearchData() {
-        return CsvUtils.readCsvData("src/test/resources/testdata/massSearchData.csv");
+    public Object[][] getSearchData(org.testng.ITestContext context) {
+        String csvFile = context.getCurrentXmlTest().getParameter("csvDataFile");
+        if (csvFile == null) {
+            csvFile = "src/test/resources/testdata/massSearchData_sanity.csv"; // fallback
+        }
+        return CsvUtils.readCsvData(csvFile);
     }
 
     @Test(dataProvider = "massSearchData")
     public void testMassProductSearch(String searchTerm, String expectedResult) {
+        System.out.println("Executing mass search iteration for: " + searchTerm);
         HomePage homePage = new HomePage(getDriver());
         homePage.searchForProduct(searchTerm);
 

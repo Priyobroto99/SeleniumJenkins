@@ -51,6 +51,8 @@ public class BaseTest {
             e.printStackTrace();
         }
 
+        System.out.println("WebDriver successfully connected to Grid! Navigating to base URL...");
+        
         getDriver().manage().window().maximize();
         getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         getDriver().get(config.getProperty("baseUrl"));

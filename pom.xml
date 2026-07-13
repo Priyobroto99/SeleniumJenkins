@@ -15,6 +15,7 @@
         <selenium.version>4.16.1</selenium.version>
         <testng.version>7.8.0</testng.version>
         <extent.version>5.1.1</extent.version>
+        <suiteXmlFile>sanity.xml</suiteXmlFile>
     </properties>
 
     <dependencies>
@@ -56,7 +57,7 @@
                 <version>3.2.3</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>

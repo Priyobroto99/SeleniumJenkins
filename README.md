@@ -66,11 +66,15 @@ SeleniumJenkins/
    git clone <repository_url>
    cd SeleniumJenkins
    ```
-2. Run the tests using Maven:
+2. Run the tests natively using Maven (this bypasses the Grid and uses your local browser):
    ```bash
-   mvn clean test
+   # Run the Sanity Suite
+   mvn clean test -DsuiteXmlFile=sanity.xml
+
+   # Run the Regression Suite
+   mvn clean test -DsuiteXmlFile=regression.xml
    ```
-3. To change the execution browser or run visibly, edit `src/test/resources/config.properties`:
+3. **Execution Settings**: By default, tests run invisibly in the background. To watch the browsers open and execute the steps on your screen, edit `src/test/resources/config.properties`:
    ```properties
    browser=chrome
    headless=false

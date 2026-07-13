@@ -5,6 +5,16 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Test Suite to Run'
+        required: true
+        default: 'sanity.xml'
+        type: choice
+        options:
+          - sanity.xml
+          - regression.xml
 
 jobs:
   build-and-test:
@@ -37,7 +47,7 @@ jobs:
         echo "Grid is ready!"
 
     - name: Run Tests on Selenium Grid
-      run: mvn clean test -Dremote=true
+      run: mvn clean test -Dremote=true -DsuiteXmlFile=${{ github.event.inputs.suite || 'sanity.xml' }}
       
     - name: Publish Extent Report
       if: always()
